@@ -1,0 +1,51 @@
+
+body {
+    background-color: black;
+    font-family: Arial;
+}
+
+.container {
+    background-color: grey;
+    margin: 20px;
+    padding: 10px;
+    height: 800px;
+}
+
+.header {
+    background-color: black;
+    color: white;
+    padding: 10px;
+    display: flex;
+    justify-content: space-between;
+}
+
+input {
+    background-color: darkblue;
+    color: white;
+    padding: 20px;
+    width: 94%;
+    margin-top: 40px;
+    margin-bottom: 60px;
+}
+
+.content {
+    display: flex;
+    gap: 15px;
+    margin: 20px;
+}
+
+.box {
+    background-color: black;
+    color: white;
+    width: 50%;
+    height: 300px;
+    padding: 10px;
+}
+
+.footer {
+    background-color: black;
+    color: white;
+    padding: 20px;
+    margin-top: 200px;
+    text-align: center;
+}

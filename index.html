@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Linux Website</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <div class="header">
+            <h1>Linux</h1>
+            <p id="time"></p>
+        </div>
+
+        <input type="text" id="search" placeholder="Search Linux distributions">
+
+        <div class="content" id="distros">
+
+            <div class="box">
+                <h2>Ubuntu</h2>
+                <p>Easy to use Linux system</p>
+                <a href="ubuntu.html">Learn more</a>
+            </div>
+
+            <div class="box">
+                <h2>Arch Linux</h2>
+                <p>A flexible Linux system</p>
+                <a href="arch.html">Learn more</a>
+            </div>
+
+            <div class="box">
+                <h2>Debian</h2>
+                <p>A stable Linux system</p>
+                <a href="debian.html">Learn more</a>
+            </div>
+
+            <div class="box">
+                <h2>Linux Mint</h2>
+                <p>A beginner-friendly system</p>
+                <a href="mint.html">Learn more</a>
+            </div>
+
+        </div>
+
+        <p id="message"></p>
+
+        <div class="footer">
+            Created by Mr.Emran late 2026 
+        </div>
+
+    </div>
+
+    <script>
+        function updateTime() {
+            document.getElementById("time").innerHTML =
+                new Date().toLocaleTimeString();
+        }
+
+        updateTime();
+        setInterval(updateTime, 1000);
+
+        document.getElementById("search").addEventListener("input", function() {
+            let search = this.value.toLowerCase();
+            let boxes = document.querySelectorAll(".box");
+            let found = 0;
+
+            for (let i = 0; i < boxes.length; i++) {
+                let name = boxes[i].querySelector("h2").innerHTML.toLowerCase();
+
+                if (name.includes(search)) {
+                    boxes[i].style.display = "block";
+                    found++;
+                } else {
+                    boxes[i].style.display = "none";
+                }
+            }
+
+            if (found == 0) {
+                document.getElementById("message").innerHTML =
+                    "No distribution found";
+            } else {
+                document.getElementById("message").innerHTML = "";
+            }
+        });
+    </script>
+
+</body>
+</html>
+
